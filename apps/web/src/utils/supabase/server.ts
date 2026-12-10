@@ -10,7 +10,7 @@ import { cookies } from 'next/headers'
  * @returns The Supabase client.
  */
 export function createClient() {
-  const cookieStore = cookies()
+  const cookieStorePromise = cookies()
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -18,12 +18,15 @@ export function createClient() {
     {
       cookies: {
         async get(name: string) {
-          return (await cookieStore.get(name)?.value) || null
+          const cookieStore = await cookieStorePromise
+          return cookieStore.get(name)?.value ?? null
         },
-        set(name: string, value: string, options: CookieOptions) {
+        async set(name: string, value: string, options: CookieOptions) {
+          const cookieStore = await cookieStorePromise
           cookieStore.set({ name, value, ...options })
         },
-        remove(name: string, options: CookieOptions) {
+        async remove(name: string, options: CookieOptions) {
+          const cookieStore = await cookieStorePromise
           cookieStore.set({ name, value: '', ...options })
         },
       },
