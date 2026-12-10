@@ -1,3 +1,5 @@
+export {};
+
 let actions: typeof import('./actions');
 let createClient: jest.Mock;
 let fetchMock: jest.Mock;

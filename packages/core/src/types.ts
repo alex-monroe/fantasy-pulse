@@ -186,7 +186,7 @@ export type Team = {
    * all, so this is neither unique nor always present. Identify a team
    * with `getTeamKey` instead.
    */
-  id: number;
+  id?: number;
   /** The name of the team. */
   name: string;
   /** The league this team plays in, when the provider supplied it. */
@@ -351,7 +351,7 @@ export interface SleeperMatchupPlayer {
 /**
  * Represents a Sleeper matchup enriched with user and player information.
  */
-export interface SleeperEnrichedMatchup extends SleeperMatchup {
+export interface SleeperEnrichedMatchup extends Omit<SleeperMatchup, 'players'> {
   user: {
     display_name: string;
     avatar?: string;

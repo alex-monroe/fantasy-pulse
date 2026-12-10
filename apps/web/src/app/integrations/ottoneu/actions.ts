@@ -76,7 +76,7 @@ function findStandingsAnchors(document: Document) {
       continue;
     }
 
-    anchors.push(...table.querySelectorAll('tbody a[href*="/team/"]'));
+    anchors.push(...table.querySelectorAll<HTMLAnchorElement>('tbody a[href*="/team/"]'));
   }
 
   return anchors;

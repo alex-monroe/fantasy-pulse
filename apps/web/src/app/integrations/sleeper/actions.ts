@@ -444,6 +444,10 @@ export async function getLeagueMatchups(leagueId: string, week: string) {
     const { users } = usersRes;
     const { players } = playersRes;
 
+    if (!matchups || !rosters || !users || !players) {
+      return { error: 'Failed to load Sleeper league matchup data' };
+    }
+
     const usersMap = new Map(users.map((user) => [user.user_id, user]));
     const rostersMap = new Map(rosters.map((roster) => [roster.roster_id, roster]));
 

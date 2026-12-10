@@ -1,4 +1,5 @@
 import { test, expect } from 'playwright/test';
+import type { User } from '@supabase/supabase-js';
 import { v4 as uuid } from 'uuid';
 import { createAdminClient } from './lib/supabase-admin';
 
@@ -6,7 +7,7 @@ const email = `test-${uuid()}@test.com`;
 const password = 'testtest';
 
 test.describe('Login', () => {
-    let user;
+    let user: User | undefined;
     const supabase = createAdminClient();
 
     test.beforeAll(async () => {
